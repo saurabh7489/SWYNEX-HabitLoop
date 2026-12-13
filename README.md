@@ -4,7 +4,7 @@ HabitLoop is a habit-tracking web application designed to help users build consi
 
 ## 🚀 Live Demo
 
-[Visit HabitLoop]([https://swynex-habitloop.vercel.app/](https://swynex-core-app-screens.vercel.app/))
+[Visit HabitLoop](https://swynex-core-app-screens.vercel.app/)
 
 ## ✨ Features
 
