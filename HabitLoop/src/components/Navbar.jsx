@@ -1,34 +1,46 @@
+
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 function Navbar() {
+
+  const location = useLocation()
+
+  const navItems = [
+    { name: 'Home', path: '/' },
+    { name: 'Habits', path: '/Habits' },
+    { name: 'Progress', path: '/Progress' },
+    { name: 'Profile', path: '/Profile' }
+  ]
+
   return (
-     <div className='relative    font-bold'>
-      
-<div className='fixed bottom-6  flex gap-16 p-4  mr-6  m-4 mb-0 rounded-2xl bg-zinc-300/40 backdrop-blur-md'>
-  
-<div>
-  <h1 className='cursor-pointer'><Link to='/'>Home</Link> </h1>
-</div>
+    <nav className='fixed bottom-4 left-1/2 -translate-x-1/2 z-50
+                    w-[calc(100%-2rem)] max-w-md
+                    rounded-2xl bg-zinc-300/40 backdrop-blur-md
+                    shadow-lg p-3'>
 
-<div>
-  <h1 className='cursor-pointer'><Link to='/Habits'>Habits</Link> </h1>
-</div>
+      <div className='flex justify-around items-center font-bold'>
 
-<div>
-  <h1 className='cursor-pointer'>
-    <Link to='/Progress'>Progress</Link></h1>
-</div>
+        {navItems.map((item) => {
+          const isActive = location.pathname === item.path
 
-<div>
-  <h1 className='cursor-pointer'><Link to='/Profile'>Profile</Link></h1>
-</div>
+          return (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`px-3 py-2 rounded-xl transition-all duration-200
+                ${isActive
+                  ? 'bg-violet-500 text-white'
+                  : 'text-black hover:bg-white/40'
+                }`}
+            >
+              {item.name}
+            </Link>
+          )
+        })}
 
-</div>
-
-
-
-    </div>
+      </div>
+    </nav>
   )
 }
 

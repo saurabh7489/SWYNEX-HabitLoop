@@ -1,6 +1,7 @@
-import React, { useRef } from 'react';
+import React, { useState, useRef } from 'react';
 
-function Addpage({onClose}) {
+function Addpage({onClose,onAdd}) {
+    const [habitName, setHabitName] = useState('');
 const modelRef = useRef();
 
 const closeModel= (e) => {
@@ -17,10 +18,20 @@ const closeModel= (e) => {
                         
                         <h1  className='font-extrabold'>Add your habit </h1>
                         <p   className='font-bold max-w-md text-center'>Want to build your Habit!?</p>
-                        <form action="">
+                        <form onSubmit={(e) => {
+    e.preventDefault()
+
+    if (!habitName.trim()) return
+
+    onAdd(habitName.trim())
+    setHabitName('')
+}}>
                             <input type="text"
+                             value={habitName}
                             placeholder='Enter your Habit'
-                            required className='w-full px-4 py-3 bg-violet-200 border-gray-300 rounded-md text-black' />
+                            required 
+                             onChange={(e) => setHabitName(e.target.value)}
+                            className='w-full px-4 py-3 bg-violet-200 border-gray-300 rounded-md text-black' />
 
                             <button type='submit' className='mt-4 w-full   px-5 py-3 font-medium rounded-md bg-black cursor-pointer '>Add</button>
                         </form>
@@ -32,3 +43,5 @@ const closeModel= (e) => {
 }
 
 export default Addpage
+
+// className='mt-4 p-10 pl-10 pr-10 text-black font-bold bg-zinc-100 rounded-2xl '

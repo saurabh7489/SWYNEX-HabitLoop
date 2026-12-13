@@ -1,9 +1,55 @@
-import  { useState } from 'react'
-
+import { useState, useEffect } from 'react'
 import Addpage from './Addpage'
 
 function Content() {
-    const [showModel,setShowModel] = useState(false)
+
+    const [showModel, setShowModel] = useState(false)
+
+    // Load habits from LocalStorage
+    const [habits, setHabits] = useState(() => {
+        const savedHabits = localStorage.getItem('habits')
+        return savedHabits ? JSON.parse(savedHabits) : []
+    })
+
+    // Save habits whenever they change
+    useEffect(() => {
+        localStorage.setItem('habits', JSON.stringify(habits))
+    }, [habits])
+
+    // Add new habit
+    const addHabit = (habitName) => {
+        const newHabit = {
+            id: Date.now(),
+            title: habitName,
+            completed: false
+        }
+
+        setHabits(prev => [...prev, newHabit])
+        setShowModel(false)
+    }
+
+    // Complete or uncomplete habit
+    const toggleHabit = (id) => {
+        setHabits(prev =>
+            prev.map(habit =>
+                habit.id === id
+                    ? { ...habit, completed: !habit.completed }
+                    : habit
+            )
+        )
+    }
+
+    // Progress calculation
+    const completedCount = habits.filter(
+        habit => habit.completed
+    ).length
+
+    const progress = habits.length === 0
+        ? 0
+        : Math.round((completedCount / habits.length) * 100)
+
+    // Continue with your return JSX below
+
   return (
 
     <div>
@@ -33,32 +79,46 @@ function Content() {
 
 
         <div className='mt-10 rounded-2xl text-black bg-violet-200 p-3 pl-10 pr-10'>
-            <div className='p-4 '>
-        <h1 className='font-bold'>Today's Progress</h1>
-        <h1 className='flex justify-between'>3 of 5 habits <span className='font-bold'>60%</span></h1>
-       </div>
+           <h1 className='font-bold'>Today's Progress</h1>
+
+<h1 className='flex justify-between'>
+    {completedCount} of {habits.length} habits
+    <span className='font-bold'>{progress}%</span>
+</h1>
+
+<div className='w-full bg-white rounded-full h-2 mt-3'>
+    <div
+        className='bg-violet-500 h-2 rounded-full transition-all duration-300'
+        style={{ width: `${progress}%` }}
+    ></div>
+</div>
         </div>
 
 
-        <div className='mb-[250px] '>
-            <h1 className='font-bold mt-10'>Today's Habits</h1>
-            <div className='cursor-pointer'>
-            <div className='mt-4 p-6 pl-10 pr-10 text-black font-bold bg-zinc-100 rounded-2xl'>
-                <h1 className='p-4 '>Read 20 minutes</h1>
-            </div>
+      <div className='mb-10'>
+    <h1 className='font-bold mt-10'>Today's Habits</h1>
 
-            <div className='mt-4 text-black font-bold p-6 pl-10 pr-10 bg-zinc-100 rounded-2xl'>
-                <h1 className='p-4 '>Practice coding</h1>
-            </div>
-
-            <div className='mt-4 text-black font-bold p-6 pl-10 pr-10 bg-zinc-100 rounded-2xl'>
-                <h1 className='p-4 '>morning walk</h1>
-            </div>
-
-            <div className='mt-4 text-black font-bold p-6 pl-10 pr-10 bg-zinc-100 rounded-2xl'>
-                <h1 className='p-4 '>drink 2l water</h1>
-            </div>
-        </div>
+    {habits.length === 0 ? (
+        <p className='mt-5 text-gray-400'>
+            No habits added yet. Click Add to create one!
+        </p>
+    ) : (
+        <ul>
+            {habits.map((habit) => (
+                <li
+                    key={habit.id}
+                    onClick={() => toggleHabit(habit.id)}
+                    className={`mt-4 p-6 text-black font-bold bg-zinc-100 rounded-2xl cursor-pointer transition ${
+                        habit.completed
+                            ? 'line-through text-gray-400 opacity-60'
+                            : ''
+                    }`}
+                >
+                    {habit.title}
+                </li>
+            ))}
+        </ul>
+    )}
 </div>
 
         <div>
@@ -69,7 +129,7 @@ function Content() {
                 <h1 className='text-black font-bold cursor-pointer'>Add</h1>
                
             </div>
-             {showModel && (<Addpage onClose={() => setShowModel(false)}/> )}
+             {showModel && (<Addpage onClose={() => setShowModel(false)}   onAdd={addHabit} /> )}
            
           
 
@@ -78,6 +138,6 @@ function Content() {
     </div>
     </div>
   )
-}
 
+}
 export default Content
