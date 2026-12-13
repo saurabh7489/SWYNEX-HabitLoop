@@ -9,6 +9,7 @@ import Progress from './pages/Progress'
 import Profile from "./pages/Profile";
 
 
+
 function App() {
   return (
    <BrowserRouter>

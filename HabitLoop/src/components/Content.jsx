@@ -1,13 +1,16 @@
-import React from 'react'
+import  { useState } from 'react'
+
+import Addpage from './Addpage'
 
 function Content() {
+    const [showModel,setShowModel] = useState(false)
   return (
 
     <div>
 <div className='sticky top-0  flex   font-bold items-center justify-between bg-black p-2 pl-6 pr-6 pt-6 text-lg'>
 <div> <h1 className=''>HabitLoop</h1></div>
 <div className='cursor-pointer'>
-    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" fill="#FFFFFF" height="20px" width="20px"   viewBox="0 0 611.999 611.999" xml:space="preserve">
+    <svg xmlnsXlink="http://www.w3.org/2000/svg" xmlnsxlink:xlink="http://www.w3.org/1999/xlink" fill="#FFFFFF" height="20px" width="20px"   viewBox="0 0 611.999 611.999" xmlSpace="preserve">
 <g>
 	<g>
 		<g>
@@ -59,9 +62,17 @@ function Content() {
 </div>
 
         <div>
-            <div className=' fixed bottom-25 right-6 bg-violet-300 hover:bg-violet-400 h-15 w-15 rounded-[50px] flex justify-center items-center'>
+                
+            <div onClick={() => {setShowModel(true)}}
+             className=' fixed bottom-25 right-6 bg-violet-300 hover:bg-violet-400 h-15 w-15 rounded-[50px] flex justify-center items-center'>
+
                 <h1 className='text-black font-bold cursor-pointer'>Add</h1>
+               
             </div>
+             {showModel && (<Addpage onClose={() => setShowModel(false)}/> )}
+           
+          
+
         </div>
         
     </div>
