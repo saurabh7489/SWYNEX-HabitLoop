@@ -9,18 +9,20 @@ function Progress() {
     })
 
     // Listen for changes made in another browser tab
-    useEffect(() => {
-        const updateHabits = () => {
-            const savedHabits = localStorage.getItem('habits')
-            setHabits(savedHabits ? JSON.parse(savedHabits) : [])
-        }
+   useEffect(() => {
+    const updateHabits = () => {
+        const savedHabits = localStorage.getItem('habits')
+        setHabits(savedHabits ? JSON.parse(savedHabits) : [])
+    }
 
-        window.addEventListener('storage', updateHabits)
+    window.addEventListener('storage', updateHabits)
+    window.addEventListener('habitsUpdated', updateHabits)
 
-        return () => {
-            window.removeEventListener('storage', updateHabits)
-        }
-    }, [])
+    return () => {
+        window.removeEventListener('storage', updateHabits)
+        window.removeEventListener('habitsUpdated', updateHabits)
+    }
+}, [])
 
     const completedCount = habits.filter(
         habit => habit.completed

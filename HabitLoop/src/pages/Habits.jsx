@@ -13,20 +13,35 @@ function Habits() {
 
     // Save changes
     useEffect(() => {
-        localStorage.setItem('habits', JSON.stringify(habits))
-    }, [habits])
-
-    // Toggle completion
-    const toggleHabit = (id) => {
-        setHabits(prev =>
-            prev.map(habit =>
-                habit.id === id
-                    ? { ...habit, completed: !habit.completed }
-                    : habit
-            )
-        )
+    const updateHabits = () => {
+        const savedHabits = localStorage.getItem('habits')
+        setHabits(savedHabits ? JSON.parse(savedHabits) : [])
     }
 
+    window.addEventListener('storage', updateHabits)
+    window.addEventListener('habitsUpdated', updateHabits)
+
+    return () => {
+        window.removeEventListener('storage', updateHabits)
+        window.removeEventListener('habitsUpdated', updateHabits)
+    }
+}, [])
+
+
+    // Toggle completion
+   const toggleHabit = (id) => {
+    const updatedHabits = habits.map(habit =>
+        habit.id === id
+            ? { ...habit, completed: !habit.completed }
+            : habit
+    )
+
+    setHabits(updatedHabits)
+
+    localStorage.setItem('habits', JSON.stringify(updatedHabits))
+
+    window.dispatchEvent(new Event('habitsUpdated'))
+}
     // Filter habits
     const filteredHabits = habits.filter(habit => {
         if (filter === 'Active') return !habit.completed
